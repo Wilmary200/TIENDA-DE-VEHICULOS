@@ -1,0 +1,142 @@
+/* Estilos Base */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 76px; /* Para acomodar la barra de navegación fija */
+    background-color: #f8f9fa; /* Fondo ligero para la página */
+}
+
+/* Estilos del Header/Navegación */
+#mainHeader {
+    /* Fondo de imagen para el Header: 100% de ancho y 50% de altura. */
+    background-image: url('https://t4.ftcdn.net/jpg/02/82/00/75/360_F_282007508_wdCUP7hUMNK1Cuzj7XmOcFmzyzJ0Nnp9.jpg');
+    background-size: cover; /* Asegura que la imagen cubra todo el header */
+    background-position: center;
+    height: 50vh; /* 50% de la altura de la ventana */
+    position: relative;
+    z-index: 1029; /* Asegura que la barra de navegación quede encima del contenido */
+}
+
+.navbar {
+    background-color: rgba(0, 0, 0, 0.85) !important; /* Fondo oscuro y ligeramente transparente para la nav */
+    transition: background-color 0.3s ease;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fd0d0d !important; /* Color primario de Bootstrap para el logo */
+}
+
+/* Animación de "pulse" para el contador del carrito */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.cart-pulse {
+    animation: pulse 1.5s infinite;
+}
+
+/* Estilos de las Tarjetas de Producto */
+.card.h-100 {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex; /* Habilitar Flexbox */
+    flex-direction: column; /* Apilar contenido verticalmente */
+}
+
+.card.h-100:hover {
+    transform: translateY(-5px); /* Elevar ligeramente la tarjeta */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card-img-top {
+    height: 200px; /* Altura fija para las imágenes */
+    object-fit: cover; /* Asegura que la imagen cubra el área sin distorsión */
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Contenido de la tarjeta para empujar el botón al final */
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Permitir que el body ocupe el espacio restante */
+}
+
+/* Altura fija para el título de la tarjeta (máx. 2 líneas) */
+.card-title {
+    height: 3rem; /* Ajuste para dos líneas, aprox 1.5rem por línea */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Limita a 2 líneas */
+    -webkit-box-orient: vertical;
+    font-weight: bold;
+}
+
+/* Altura fija para la descripción (una línea, categoría) */
+.card-text-category {
+    height: 1.5rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-bottom: 0.5rem;
+    color: #6c757d; /* Gris para la categoría */
+}
+
+/* Estilos para el botón "Añadir al Carrito" */
+.card-footer {
+    margin-top: auto; /* Empuja el footer (y el botón) al final de la tarjeta */
+    border-top: none;
+    background-color: transparent;
+}
+
+/* Estilo para el Spinner de Carga */
+#loadingSpinner .spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Estilos para ítems del carrito en el modal */
+.cart-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 5px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-remove {
+    margin-left: 15px;
+}
+
+/* Estilos para el modal de detalle */
+#detailModalBody img {
+    max-height: 400px;
+    object-fit: contain;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Estilos de Accesibilidad (WCAG AA) */
+.nav-link:focus, .btn:focus {
+    outline: 2px solid #ffc107; /* Borde amarillo de Bootstrap para accesibilidad en focus */
+    outline-offset: 2px;
+}
